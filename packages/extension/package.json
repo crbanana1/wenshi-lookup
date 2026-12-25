@@ -1,0 +1,15 @@
+{
+  "name": "wenshi-lookup-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WenShi Lookup (文史划词) Manifest V3 browser extension for Chrome, Edge, and Firefox",
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "package": "node esbuild.config.mjs --zip"
+  },
+  "dependencies": {
+    "@wenshi-lookup/core": "*"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

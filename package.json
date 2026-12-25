@@ -1,0 +1,24 @@
+{
+  "name": "wenshi-lookup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "文史划词（WenShi Lookup）：纯离线中国历代人物（CBDB）、古地名（CHGIS）、年号干支纪年与佛学专名（DILA）划词速查插件与核心引擎",
+  "license": "SEE LICENSE IN LICENSE",
+  "workspaces": [
+    "packages/core",
+    "packages/extension"
+  ],
+  "scripts": {
+    "build": "npm run build -w @wenshi-lookup/core && npm run build -w wenshi-lookup-extension",
+    "build:core": "npm run build -w @wenshi-lookup/core",
+    "build:ext": "npm run build -w wenshi-lookup-extension",
+    "test": "npm run test -w @wenshi-lookup/core",
+    "package": "npm run build && npm run package -w wenshi-lookup-extension"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

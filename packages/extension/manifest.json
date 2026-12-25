@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "文史划词 · WenShi Lookup",
+  "short_name": "文史划词",
+  "version": "1.0.0",
+  "description": "纯离线中国历代人物（CBDB）、古地名（CHGIS）、年号干支纪年与佛学专名（DILA）划词速查工具，零网络请求。",
+  "permissions": ["storage", "contextMenus"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "文史划词（离线速查与设置）",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

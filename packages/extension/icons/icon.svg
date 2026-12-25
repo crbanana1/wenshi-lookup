@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="6" y="6" width="116" height="116" rx="22" fill="#B33A2B"/>
+  <rect x="15" y="15" width="98" height="98" rx="14" fill="none" stroke="#FAF3E6" stroke-width="4" opacity="0.88"/>
+  <!-- Stylized classical seal glyph 史 -->
+  <g fill="none" stroke="#FAF3E6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="36" y="37" width="56" height="27" rx="4"/>
+    <path d="M64 25 L64 66 Q64 89 34 101"/>
+    <path d="M44 74 Q64 86 94 101"/>
+  </g>
+</svg>

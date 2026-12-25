@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.raw-data/
+*.sqlite3
+*.db
+*.zip
+*.crx
+*.xpi
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+coverage/

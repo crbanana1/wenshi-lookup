@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文史划词 · WenShi Lookup 离线划词体验页</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <style>
+    :root {
+      --bg: #f6f1e6;
+      --paper: #fcfaf4;
+      --border: rgba(74, 58, 42, 0.15);
+      --text: #1f1b18;
+      --muted: #6c6258;
+      --accent: #b33a2b;
+      --accent-soft: #fdf0ed;
+    }
+    [data-theme="dark"] {
+      --bg: #141311;
+      --paper: #1e1c1a;
+      --border: rgba(245, 236, 220, 0.13);
+      --text: #ece6da;
+      --muted: #a3998b;
+      --accent: #e06b5a;
+      --accent-soft: rgba(224, 107, 90, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.85;
+      padding: 28px 18px 64px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .seal {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fffaf4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-weight: 700;
+      font-size: 23px;
+      box-shadow: 0 4px 12px rgba(179, 58, 43, 0.25);
+    }
+    h1 {
+      margin: 0;
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .search-bar input {
+      flex: 1;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-bar input:focus { border-color: var(--accent); }
+    .search-bar button {
+      height: 40px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stat-pill {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .stat-pill strong { color: var(--accent); }
+    .paper {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 20px rgba(31, 24, 16, 0.05);
+      font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      font-size: 16.5px;
+    }
+    .paper h2 {
+      font-size: 17px;
+      margin: 22px 0 8px;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+    }
+    .paper h2:first-child { margin-top: 0; }
+    .paper p { margin: 0 0 14px; text-align: justify; }
+    .hint {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px solid rgba(179, 58, 43, 0.2);
+      padding: 10px 14px;
+      border-radius: 9px;
+      margin-bottom: 18px;
+    }
+    .term {
+      border-bottom: 1.5px dotted var(--accent);
+      cursor: pointer;
+      padding: 0 1px;
+    }
+    .term:hover {
+      background: var(--accent-soft);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-brand">
+        <span class="seal">史</span>
+        <div>
+          <h1>文史划词 · WenShi Lookup</h1>
+          <div class="sub">纯离线中国历代人物（CBDB）· 古地名（CHGIS）· 年号干支 · 佛学（DILA）</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="toggle-theme" class="btn">切换深色 / 浅色</button>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <input id="demo-input" type="text" placeholder="直接输入查询：如 苏东坡、會稽郡、熙宁三年、公元1082年、玄奘、妙法莲华经、甲午…" />
+      <button id="demo-search">离线查询</button>
+    </div>
+
+    <div id="stats-strip" class="stats-strip">正在加载离线索引元数据…</div>
+
+    <div class="hint">
+      <strong>体验提示：</strong>用鼠标直接<strong>划选</strong>下方文段中的任意人名、字号、古地名、年号、干支或佛经，或者直接<strong>点击带虚线的词条</strong>，即可弹出离线文史卡片；卡片内还可点击亲属/师友与籍贯继续跳转考据。
+    </div>
+
+    <article class="paper">
+      <h2>一、北宋文豪与年号考据（简繁混排）</h2>
+      <p>
+        <span class="term">苏轼</span>，字子瞻，号<span class="term">东坡居士</span>，世称<span class="term">苏东坡</span>（繁：<span class="term">蘇軾</span>），与父<span class="term">苏洵</span>、弟<span class="term">苏辙</span>并称“三苏”。
+        嘉祐二年进士及第，受知于<span class="term">欧阳修</span>。
+        <span class="term">熙宁三年</span>与<span class="term">王安石</span>政见不合，外任通判杭州；
+        至<span class="term">元丰五年</span>（即<span class="term">公元1082年</span>，<span class="term">壬戌</span>之秋），谪居黄州，作前后《赤壁赋》，亦与<span class="term">黄庭坚</span>、<span class="term">司马光</span>过从甚密。
+      </p>
+
+      <h2>二、历代古地名与今址沿革</h2>
+      <p>
+        东南名郡莫如<span class="term">会稽郡</span>（繁：<span class="term">會稽</span>）与<span class="term">临安府</span>，关中形胜则推<span class="term">长安</span>、<span class="term">洛阳</span>。
+        明代<span class="term">王阳明</span>（<span class="term">王守仁</span>）讲学于越中，清代<span class="term">乾隆四十五年</span>南巡江南，驻跸<span class="term">江宁府</span>与<span class="term">苏州府</span>；至近代<span class="term">甲午</span>风云骤变，古今地名与纪年交错。
+      </p>
+
+      <h2>三、佛学高僧、名寺与大藏经</h2>
+      <p>
+        汉明帝时洛阳建<span class="term">白马寺</span>。后秦时西域高僧<span class="term">鸠摩罗什</span>（繁：<span class="term">鳩摩羅什</span>）译出<span class="term">妙法莲华经</span>与<span class="term">金刚般若波罗蜜经</span>。
+        至唐代<span class="term">贞观</span>年间，<span class="term">玄奘</span>西行天竺求法，归国译出<span class="term">瑜伽师地论</span>与<span class="term">般若波罗蜜多心经</span>；同期天台宗祖师<span class="term">智顗</span>与禅宗六祖<span class="term">慧能</span>皆影响深远。
+      </p>
+    </article>
+  </div>
+
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

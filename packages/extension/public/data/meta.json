@@ -1,0 +1,26 @@
+{
+  "packVersion": "2026.12.25",
+  "numShards": 64,
+  "bloomBits": 1048576,
+  "counts": {
+    "persons": 65000,
+    "places": 40000,
+    "buddhist": 20559,
+    "eras": 753,
+    "indexedKeys": 194805,
+    "suggestions": 20270
+  },
+  "sizesBytes": {
+    "shards": 20869537,
+    "bloom": 131072,
+    "eras": 11071,
+    "t2s": 15085,
+    "suggest": 334393,
+    "total": 21361158
+  },
+  "sources": {
+    "cbdb": "cbdb_20261219",
+    "chgis": "CHGIS v6 / TGAZ",
+    "dila": "DILA Authority Databases"
+  }
+}
