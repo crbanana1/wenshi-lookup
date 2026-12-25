@@ -1,0 +1,56 @@
+name: Build & Release Extension
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & run core unit tests
+        run: |
+          npm test
+          npx tsc -p packages/extension/tsconfig.json --noEmit
+
+      - name: Build and package Chrome/Edge & Firefox MV3 ZIPs
+        run: npm run package
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "${{ github.ref_name }} — 文史划词（CBDB · CHGIS · 年号干支 · DILA 全离线）"
+          body: |
+            ## 亮点
+            - **100% 纯离线**：内置约 20 MB 精选 64 分片 Gzip 数据包 + 128 KB 布隆过滤器，零网络请求，查询耗时 < 10 ms。
+            - **四大权威数据源**：
+              - **CBDB 历代人物**：65,000 位核心历史人物（朝代、生卒年含干支、籍贯、字号谥号、历官、著述、**可点击跳转的亲属/师友关系**）
+              - **CHGIS 历史古地名**：40,000 条历代政区地名（存续年代、上级政区、今地名高亮、坐标、历史沿革简注）
+              - **历代年号与干支纪年**：753 个年号 + 双向干支历法引擎（支持「熙宁三年」「乾隆四十五年」「公元1082年」「甲午」「贞观」即时换算）
+              - **DILA 佛学规范资料**：20,559 条高僧、名山古刹与大藏经经目（含梵文/巴利文原名与译者信息）
+            - **交互体验**：Shadow DOM 样式隔离、宣纸浅色 / 墨砚深色双主题、自动/图标/Alt 三种触发模式、卡片拖拽与固定、一键复制 Markdown 摘要、工具栏离线速查与自动补全。
+
+            ## 安装方法
+            - **Chrome / Edge**：下载 `wenshi-lookup-chrome-v1.0.0.zip` 并解压 → 打开 `chrome://extensions/` → 开启开发者模式 → **加载已解压的扩展程序**。
+            - **Firefox (113+)**：下载 `wenshi-lookup-firefox-v1.0.0.zip` 并解压 → 打开 `about:debugging#/runtime/this-firefox` → **临时载入附加组件**，选择 `manifest.json`。
+          files: |
+            packages/extension/dist/wenshi-lookup-chrome-*.zip
+            packages/extension/dist/wenshi-lookup-firefox-*.zip
